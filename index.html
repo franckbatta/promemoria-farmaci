@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#165ba9">
+<meta name="description" content="Diario personale dei farmaci e delle assunzioni, con dati locali.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<title>Promemoria Farmaci</title>
+</head>
+<body>
+<div id="activation" class="activation">
+  <main class="activation-card">
+    <img class="activation-logo" src="./icons/icon-192.png" alt="">
+    <h1>Promemoria Farmaci</h1>
+    <p class="muted">Il tuo diario personale delle assunzioni.</p>
+    <form id="activateForm">
+      <label for="activationCode">Codice di attivazione</label>
+      <input id="activationCode" type="password" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Inserisci il codice familiare" required>
+      <button class="primary wide" type="submit">Attiva</button>
+    </form>
+    <p id="activationError" role="status" class="error"></p>
+    <p class="small muted">I dati rimangono nel browser. Il codice non costituisce una vera autenticazione né cifra i dati.</p>
+  </main>
+</div>
+<div id="app" hidden>
+  <header class="topbar"><div class="topbar-inner">
+    <button class="brand" data-nav="home"><img src="./icons/icon-192.png" alt=""><span>Promemoria Farmaci</span></button>
+    <div class="head-actions"><button class="icon-btn" id="themeBtn" aria-label="Cambia tema" title="Cambia tema">☀</button><button class="icon-btn" data-nav="settings" aria-label="Impostazioni" title="Impostazioni">⚙</button></div>
+  </div></header>
+  <main id="content" class="content" tabindex="-1"></main>
+  <nav class="tabs" aria-label="Navigazione principale" id="nav"></nav>
+</div>
+<dialog id="modal"><div id="modalBody"></div></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="./config.js"></script><script src="./model.js"></script><script src="./app.js"></script>
+</body></html>
